@@ -1,69 +1,69 @@
-function displayProducts(products) {
-    let container = document.getElementById("products");
+// function displayProducts(products) {
+//     let container = document.getElementById("products");
 
-    if (!container) {
-        console.error("products div not found");
-        return;
-    }
+//     if (!container) {
+//         console.error("products div not found");
+//         return;
+//     }
 
-    container.innerHTML = "";
+//     container.innerHTML = "";
 
-    products.forEach((item) => {
-        // fake discount (because API doesn't give it)
-        let oldPrice = Math.floor(item.price + item.price * 0.5);
-        let discount = Math.floor(((oldPrice - item.price) / oldPrice) * 100);
+//     products.forEach((item) => {
+//         // fake discount (because API doesn't give it)
+//         let oldPrice = Math.floor(item.price + item.price * 0.5);
+//         let discount = Math.floor(((oldPrice - item.price) / oldPrice) * 100);
 
-        container.innerHTML += `
-            <div class="card">
+//         container.innerHTML += `
+//             <div class="card">
 
-                <div class="rating">⭐ ${item.rating}</div>
+//                 <div class="rating">⭐ ${item.rating}</div>
 
-                <img src="${item.thumbnail}" />
+//                 <img src="${item.thumbnail}" />
 
-                <h2>${item.title}</h2>
+//                 <h2>${item.title}</h2>
 
-                <div>
-                    <span class="price">₹${item.price}</span>
-                    <span class="old-price">₹${oldPrice}</span>
-                </div>
+//                 <div>
+//                     <span class="price">₹${item.price}</span>
+//                     <span class="old-price">₹${oldPrice}</span>
+//                 </div>
 
-                <div class="discount">${discount}% OFF</div>
+//                 <div class="discount">${discount}% OFF</div>
 
-                <div class="btn-group">
-                    <button class="btn cart-btn"
-                        onclick='addToCart(${JSON.stringify(item)})'>
-                        Add to Cart
-                    </button>
+//                 <div class="btn-group">
+//                     <button class="btn cart-btn"
+//                         onclick='addToCart(${JSON.stringify(item)})'>
+//                         Add to Cart
+//                     </button>
 
-                   <button class="btn buy-btn"
-                     onclick='buyNow(${JSON.stringify(item)})'>
-                          Buy Now
-                       </button>
-                </div>
+//                    <button class="btn buy-btn"
+//                      onclick='buyNow(${JSON.stringify(item)})'>
+//                           Buy Now
+//                        </button>
+//                 </div>
 
-            </div>
-        `;
-    });
-}
+//             </div>
+//         `;
+//     });
+// }
 
-window.buyNow = function (product) {
-    let user = JSON.parse(localStorage.getItem("user"));
+// window.buyNow = function (product) {
+//     let user = JSON.parse(localStorage.getItem("user"));
 
-    if (!user) {
-        alert("Please login first");
-        window.location.href = "login.html";
-        return;
-    }
+//     if (!user) {
+//         alert("Please login first");
+//         window.location.href = "login.html";
+//         return;
+//     }
 
-    // store single product price as cartTotal
-    localStorage.setItem("cartTotal", product.price);
+//     // store single product price as cartTotal
+//     localStorage.setItem("cartTotal", product.price);
 
-    // optional flag (for future improvement)
-    localStorage.setItem("buyNowMode", "true");
+//     // optional flag (for future improvement)
+//     localStorage.setItem("buyNowMode", "true");
 
-    // go to address page FIRST
-    window.location.href = "address.html";
-};
+//     // go to address page FIRST
+//     window.location.href = "address.html";
+// };
 
 // import { isLoggedIn, getUser } from "./auth.js";
 
@@ -114,3 +114,78 @@ window.buyNow = function (product) {
 //         `;
 //     });
 // }
+
+
+function displayProducts(products) {
+
+    // 🔥 store globally for buyNow/cart usage
+    window.allProducts = products;
+
+    let container = document.getElementById("products");
+
+    if (!container) {
+        console.error("products div not found");
+        return;
+    }
+
+    container.innerHTML = "";
+
+    products.forEach((item) => {
+
+        let oldPrice = Math.floor(item.price + item.price * 0.5);
+        let discount = Math.floor(((oldPrice - item.price) / oldPrice) * 100);
+
+        container.innerHTML += `
+            <div class="card">
+
+                <div class="rating">⭐ ${item.rating}</div>
+
+                <img src="${item.thumbnail}" />
+
+                <h2>${item.title}</h2>
+
+                <div>
+                    <span class="price">₹${item.price}</span>
+                    <span class="old-price">₹${oldPrice}</span>
+                </div>
+
+                <div class="discount">${discount}% OFF</div>
+
+                <div class="btn-group">
+
+                    <button class="btn cart-btn" onclick="addToCart(${item.id})">
+                        Add to Cart
+                    </button>
+
+                    <button class="btn buy-btn" onclick="buyNow(${item.id})">
+                        Buy Now
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    });
+}
+
+
+
+window.buyNow = function (id) {
+
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user) {
+        alert("Please login first");
+        window.location.href = "login.html";
+        return;
+    }
+
+    let product = window.allProducts.find(p => p.id === id);
+
+    if (!product) return;
+
+    localStorage.setItem("cartTotal", product.price);
+    localStorage.setItem("buyNowMode", "true");
+
+    window.location.href = "address.html";
+};

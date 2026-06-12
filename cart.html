@@ -211,15 +211,20 @@ function renderCart() {
 
     container.innerHTML = userCart.map((item, index) => {
 
-        total += item.price;
+        // SAFE VALUES (IMPORTANT FIX)
+        let price = Number(item.price) 
+        let title = item.title  
+        let img = item.thumbnail  
+
+        total += price;
 
         return `
             <div class="cart-item">
-                <img src="${item.thumbnail}" />
+                <img src="${item.img}" />
 
                 <div>
-                    <h4>${item.title}</h4>
-                    <p>₹${item.price}</p>
+                    <h4>${title}</h4>
+                    <p>₹${price}</p>
 
                     <button onclick="removeItem(${index})">
                         Remove
@@ -254,9 +259,7 @@ window.removeItem = function(index) {
 };
 
 window.checkout = function(total) {
-
     localStorage.setItem("cartTotal", total);
-
     window.location.href = "address.html";
 };
 
@@ -270,5 +273,8 @@ renderCart();
     <script src="js/register.js"></script>
     <script src="js/login.js"></script>
     <script src="js/navbar.js"></script>
+    <script src="js/cart.js"></script>
+
+
 </body>
 </html>

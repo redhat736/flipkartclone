@@ -84,11 +84,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!loginLink || !profileBox) return;
 
     // ✅ MOBILE MENU TOGGLE FIX
+  document.addEventListener("DOMContentLoaded", () => {
+
+    const menuBtn = document.querySelector(".menu-btn");
+    const navLinks = document.querySelector(".nav-links");
+
     if (menuBtn && navLinks) {
         menuBtn.addEventListener("click", () => {
             navLinks.classList.toggle("active");
         });
     }
+});
 
     // USER LOGIN UI
     if (user) {
@@ -102,3 +108,12 @@ document.addEventListener("DOMContentLoaded", () => {
             `https://ui-avatars.com/api/?name=${firstLetter}&background=2874f0&color=fff&size=128`;
     }
 });
+
+
+
+ 
+//use for logout 
+window.logout = function () {
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+};
